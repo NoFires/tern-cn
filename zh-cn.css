@@ -1,0 +1,433 @@
+/* ============================================================================
+ * Tern 简体中文汉化样式 — 核心界面、弹窗、小组件与块（v0.3.0）
+ *
+ * 原生设置页（.pf）的 14 大分类深度汉化位于同目录 prefs-zh-cn.css，
+ * 拆分为独立样式表以便 Tern 未来升级时分别维护。
+ * ============================================================================ */
+
+/* ── 1. 命令面板（#pal）：作用域页签与底栏 ─────────────────────────────────── */
+#pal .tn-pl-scope[title^="All"],
+#pal .tn-pl-scope[title^="Commands"],
+#pal .tn-pl-scope[title^="Files"],
+#pal .tn-pl-scope[title^="Search"],
+#pal .tn-pl-scope[title^="Branches"],
+#pal .tn-pl-scope[title^="Commits"],
+#pal .tn-pl-scope[title^="Sessions"],
+#pal .tn-pl-scope[title^="Hosts"],
+#pal .tn-pl-scope[title^="Panes"] {
+	font-size: 0.01px;
+}
+
+#pal .tn-pl-scope[title^="All"]::before,
+#pal .tn-pl-scope[title^="Commands"]::before,
+#pal .tn-pl-scope[title^="Files"]::before,
+#pal .tn-pl-scope[title^="Search"]::before,
+#pal .tn-pl-scope[title^="Branches"]::before,
+#pal .tn-pl-scope[title^="Commits"]::before,
+#pal .tn-pl-scope[title^="Sessions"]::before,
+#pal .tn-pl-scope[title^="Hosts"]::before,
+#pal .tn-pl-scope[title^="Panes"]::before {
+	font-size: 12px;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+#pal .tn-pl-scope[title^="All"]::before      { content: "全部"; }
+#pal .tn-pl-scope[title^="Commands"]::before { content: "命令"; }
+#pal .tn-pl-scope[title^="Files"]::before    { content: "文件"; }
+#pal .tn-pl-scope[title^="Search"]::before   { content: "搜索"; }
+#pal .tn-pl-scope[title^="Branches"]::before { content: "分支"; }
+#pal .tn-pl-scope[title^="Commits"]::before  { content: "提交"; }
+#pal .tn-pl-scope[title^="Sessions"]::before { content: "会话"; }
+#pal .tn-pl-scope[title^="Hosts"]::before    { content: "主机"; }
+#pal .tn-pl-scope[title^="Panes"]::before    { content: "分屏"; }
+
+#pal .tn-pl-empty-s {
+	font-size: 0.01px;
+	line-height: 0;
+}
+#pal .tn-pl-empty-s::before {
+	content: "尝试输入命令名称、块标题或目录路径。";
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* 命令面板 & 选择器底部按键提示 */
+#pal .ck-foot > span {
+	font-size: 0.01px;
+}
+#pal .ck-foot > span > .kbd {
+	font-size: 10.5px;
+}
+#pal .ck-foot > span:not(.grow):has(.kbd + .kbd)::after {
+	content: " 导航";
+	font-size: 11px;
+	white-space: nowrap;
+}
+#pal .ck-foot > span:not(.grow):not(:has(.kbd + .kbd))::after {
+	content: " 运行";
+	font-size: 11px;
+	white-space: nowrap;
+}
+#pal .ck-foot > span.grow::after {
+	content: " 关闭";
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+#pick:not(:has(input[placeholder^="Layout, material"])) .ck-foot > span:not(.grow):has(.kbd + .kbd),
+#pick:not(:has(input[placeholder^="Layout, material"])) .ck-foot > span.grow,
+#pick:not(:has(input[placeholder^="Layout, material"])) .ck-foot > span:last-child:not(:has(.kbd + .kbd)) {
+	font-size: 0.01px;
+}
+#pick .ck-foot > span > .kbd {
+	font-size: 10.5px;
+}
+#pick:not(:has(input[placeholder^="Layout, material"])) .ck-foot > span:not(.grow):has(.kbd + .kbd)::after {
+	content: " 选择";
+	font-size: 11px;
+	white-space: nowrap;
+}
+#pick:not(:has(input[placeholder^="Layout, material"])) .ck-foot > span.grow::after,
+#pick:not(:has(input[placeholder^="Layout, material"])) .ck-foot > span:last-child:not(:has(.kbd + .kbd))::after {
+	content: " 取消";
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+/* ── 2. 界面风格选择器（#pick:has(input[placeholder^="Layout, material"])）─── */
+/* 仅在完整 13 项未过滤列表状态下按子项位置替换，避免输入搜索词时错位 */
+#pick:has(input[placeholder^="Layout, material"]) .ck-foot > span {
+	font-size: 0.01px;
+}
+#pick:has(input[placeholder^="Layout, material"]) .ck-foot > span:nth-child(1)::after { content: " 预览"; font-size: 11px; white-space: nowrap; }
+#pick:has(input[placeholder^="Layout, material"]) .ck-foot > span:nth-child(2)::after { content: " 应用"; font-size: 11px; white-space: nowrap; }
+#pick:has(input[placeholder^="Layout, material"]) .ck-foot > span:nth-child(3)::after { content: " 还原"; font-size: 11px; white-space: nowrap; }
+
+#pick:has(input[placeholder^="Layout, material"]) .ck-list:has(> div:nth-child(13)) {
+	> .ck-group { font-size: 0.01px; }
+	> .ck-group:nth-child(1)::before  { content: "布局"; font-size: 11px; white-space: nowrap; }
+	> .ck-group:nth-child(7)::before  { content: "材质"; font-size: 11px; white-space: nowrap; }
+	> .ck-group:nth-child(11)::before { content: "密度"; font-size: 11px; white-space: nowrap; }
+
+	> .ck-item .ck-label,
+	> .ck-item .ck-sub { font-size: 0.01px; }
+	> .ck-item .ck-label::before { font-size: 13px; white-space: nowrap; }
+	> .ck-item .ck-sub::before   { font-size: 12px; margin-left: 8px; white-space: nowrap; }
+
+	> .ck-item:nth-child(2) .ck-label::before  { content: "左侧边栏（Rail）"; }
+	> .ck-item:nth-child(2) .ck-sub::before    { content: "标签栏沿窗口左侧排列"; }
+	> .ck-item:nth-child(3) .ck-label::before  { content: "悬浮胶囊（Float）"; }
+	> .ck-item:nth-child(3) .ck-sub::before    { content: "输入时自动隐藏的毛玻璃顶栏"; }
+	> .ck-item:nth-child(4) .ck-label::before  { content: "卡片平铺（Tiles）"; }
+	> .ck-item:nth-child(4) .ck-sub::before    { content: "每个块独立卡片显示"; }
+	> .ck-item:nth-child(5) .ck-label::before  { content: "工作室（Studio）"; }
+	> .ck-item:nth-child(5) .ck-sub::before    { content: "标题栏胶囊标签 + 每块独立顶栏"; }
+	> .ck-item:nth-child(6) .ck-label::before  { content: "底部停靠（Dock）"; }
+	> .ck-item:nth-child(6) .ck-sub::before    { content: "标签与命令栏合为底部胶囊"; }
+	> .ck-item:nth-child(8) .ck-label::before  { content: "液态玻璃（Liquid Glass）"; }
+	> .ck-item:nth-child(8) .ck-sub::before    { content: "半透明质感，可透视桌面"; }
+	> .ck-item:nth-child(9) .ck-label::before  { content: "通透模糊（Clear）"; }
+	> .ck-item:nth-child(9) .ck-sub::before    { content: "背景毛玻璃模糊，无系统着色"; }
+	> .ck-item:nth-child(10) .ck-label::before { content: "纯色（Solid）"; }
+	> .ck-item:nth-child(10) .ck-sub::before   { content: "不透明系统底色"; }
+	> .ck-item:nth-child(12) .ck-label::before { content: "卡片留白（Islands）"; }
+	> .ck-item:nth-child(12) .ck-sub::before   { content: "块之间留有圆角间距"; }
+	> .ck-item:nth-child(13) .ck-label::before { content: "紧凑（Compact）"; }
+	> .ck-item:nth-child(13) .ck-sub::before   { content: "紧贴平铺，极细分隔线"; }
+}
+
+/* ── 3. 标签栏与侧栏（#tabbar）─────────────────────────────────────────────── */
+#tabbar .tn-session-tab[title^="Default · "] > span.nm {
+	font-size: 0.01px;
+}
+#tabbar .tn-session-tab[title^="Default · "] > span.nm::before {
+	content: "默认";
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+#tabbar button.tb-add[title^="New tab"] > span.lbl,
+#tabbar button.tb-files[title*="Files"] > span.lbl,
+#tabbar button.tb-set[title^="Settings"] > span.lbl,
+#tabbar button.tn-ib-badge > span.lbl {
+	font-size: 0.01px;
+}
+#tabbar button.tb-add[title^="New tab"] > span.lbl::before  { content: "新建标签页"; font-size: 12.5px; white-space: nowrap; }
+#tabbar button.tb-files[title*="Files"] > span.lbl::before  { content: "文件";       font-size: 12.5px; white-space: nowrap; }
+#tabbar button.tb-set[title^="Settings"] > span.lbl::before { content: "设置";       font-size: 12.5px; white-space: nowrap; }
+#tabbar button.tn-ib-badge > span.lbl::before               { content: "通知";       font-size: 12.5px; white-space: nowrap; }
+
+/* ── 4. 通知中心 / 收件箱（#inbox）────────────────────────────────────────── */
+#inbox .tn-ib-t {
+	font-size: 0.01px;
+}
+#inbox .tn-ib-t::before {
+	content: "待关注";
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+#inbox .tn-ib-clear[title^="Clear all"] {
+	font-size: 0.01px;
+}
+#inbox .tn-ib-clear[title^="Clear all"]::before {
+	content: "全部清除";
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+#inbox .tn-ib-empty-t {
+	font-size: 0.01px;
+	line-height: 0;
+	white-space: nowrap;
+}
+#inbox .tn-ib-empty-t::before {
+	content: "暂无待处理通知";
+	font-size: 13.5px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+#inbox .tn-ib-empty-s {
+	font-size: 0.01px;
+	line-height: 0;
+}
+#inbox .tn-ib-empty-s::before {
+	content: "终端响铃、长耗时命令、异常退出及等待回复的智能体会显示在这里";
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* ── 5. 终端滚动查找栏（.tn-find）─────────────────────────────────────────── */
+.tn-find.none .ed-find-count {
+	font-size: 0.01px;
+}
+.tn-find.none .ed-find-count::before {
+	content: "无匹配";
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+/* ── 6. 小组件栏与小组件编辑器（#wg-gallery & .wg）─────────────────────────── */
+.wg-empty {
+	font-size: 0.01px;
+}
+.wg-empty::before {
+	content: "将小组件拖拽到此处";
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+#wg-gallery .wg-gn {
+	font-size: 0.01px;
+}
+#wg-gallery .wg-gn::before {
+	content: "小组件";
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+#wg-gallery .wg-gs {
+	font-size: 0.01px;
+	line-height: 0;
+}
+#wg-gallery .wg-gs::before {
+	content: "将小组件拖入底栏，拖动可调整顺序，拖出即可移除";
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+#wg-gallery [role="radiogroup"] > button[role="radio"] {
+	font-size: 0.01px;
+	white-space: nowrap;
+	padding: 0 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+#wg-gallery [role="radiogroup"] > button[role="radio"]::before {
+	font-size: 12px;
+	white-space: nowrap;
+}
+#wg-gallery [role="radiogroup"] > button[role="radio"]:nth-of-type(1)::before { content: "简洁"; }
+#wg-gallery [role="radiogroup"] > button[role="radio"]:nth-of-type(2)::before { content: "胶囊"; }
+#wg-gallery [role="radiogroup"] > button[role="radio"]:nth-of-type(3)::before { content: "描边"; }
+#wg-gallery [role="radiogroup"] > button[role="radio"]:nth-of-type(4)::before { content: "分隔线"; }
+
+#wg-gallery button.btn.primary {
+	font-size: 0.01px;
+}
+#wg-gallery button.btn.primary::before {
+	content: "完成";
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+#wg-gallery .wg-sec:has([data-widget="cwd"]) .wg-sh,
+#wg-gallery .wg-sec:has([data-widget="cpu"]) .wg-sh,
+#wg-gallery .wg-sec:has(.wg-note) .wg-sh,
+#wg-gallery .wg-sec:has([data-widget="clock"]) .wg-sh {
+	font-size: 0.01px;
+}
+#wg-gallery .wg-sec:has([data-widget="cwd"]) .wg-sh::before   { content: "当前聚焦块"; font-size: 11px; white-space: nowrap; }
+#wg-gallery .wg-sec:has([data-widget="cpu"]) .wg-sh::before   { content: "本机监控";   font-size: 11px; white-space: nowrap; }
+#wg-gallery .wg-sec:has(.wg-note) .wg-sh::before              { content: "AI 用量";    font-size: 11px; white-space: nowrap; }
+#wg-gallery .wg-sec:has([data-widget="clock"]) .wg-sh::before { content: "通用";       font-size: 11px; white-space: nowrap; }
+
+#wg-gallery .wg-tile:has([data-widget]) .wg-tn,
+#wg-gallery .wg-tile:has([data-widget]) .wg-ta {
+	font-size: 0.01px;
+}
+#wg-gallery .wg-tile:has([data-widget]) .wg-tn::before { font-size: 12.5px; white-space: nowrap; }
+#wg-gallery .wg-tile:has([data-widget]) .wg-ta::before { font-size: 11.5px; }
+
+#wg-gallery .wg-tile:has([data-widget="cwd"]) .wg-tn::before     { content: "当前目录"; }
+#wg-gallery .wg-tile:has([data-widget="cwd"]) .wg-ta::before     { content: "当前聚焦块的工作目录"; }
+#wg-gallery .wg-tile:has([data-widget="git"]) .wg-tn::before     { content: "Git 分支"; }
+#wg-gallery .wg-tile:has([data-widget="git"]) .wg-ta::before     { content: "当前分支与改动状态"; }
+#wg-gallery .wg-tile:has([data-widget="run"]) .wg-tn::before     { content: "最近命令"; }
+#wg-gallery .wg-tile:has([data-widget="run"]) .wg-ta::before     { content: "运行中命令或上次退出状态"; }
+#wg-gallery .wg-tile:has([data-widget="lines"]) .wg-tn::before   { content: "滚动历史"; }
+#wg-gallery .wg-tile:has([data-widget="lines"]) .wg-ta::before   { content: "滚动缓冲区行数"; }
+#wg-gallery .wg-tile:has([data-widget="size"]) .wg-tn::before    { content: "网格尺寸"; }
+#wg-gallery .wg-tile:has([data-widget="size"]) .wg-ta::before    { content: "终端列数 × 行数"; }
+#wg-gallery .wg-tile:has([data-widget="status"]) .wg-tn::before  { content: "插件状态段"; }
+#wg-gallery .wg-tile:has([data-widget="status"]) .wg-ta::before  { content: "插件为当前块提供的状态信息"; }
+#wg-gallery .wg-tile:has([data-widget="cpu"]) .wg-tn::before     { content: "CPU"; }
+#wg-gallery .wg-tile:has([data-widget="cpu"]) .wg-ta::before     { content: "全核心处理器负载"; }
+#wg-gallery .wg-tile:has([data-widget="memory"]) .wg-tn::before  { content: "内存"; }
+#wg-gallery .wg-tile:has([data-widget="memory"]) .wg-ta::before  { content: "当前内存使用率"; }
+#wg-gallery .wg-tile:has([data-widget="gpu"]) .wg-tn::before     { content: "GPU"; }
+#wg-gallery .wg-tile:has([data-widget="gpu"]) .wg-ta::before     { content: "图形处理器负载"; }
+#wg-gallery .wg-tile:has([data-widget="disk"]) .wg-tn::before    { content: "磁盘"; }
+#wg-gallery .wg-tile:has([data-widget="disk"]) .wg-ta::before    { content: "主卷空间使用情况"; }
+#wg-gallery .wg-tile:has([data-widget="network"]) .wg-tn::before { content: "网络"; }
+#wg-gallery .wg-tile:has([data-widget="network"]) .wg-ta::before { content: "实时下载与上传速度"; }
+#wg-gallery .wg-tile:has([data-widget="load"]) .wg-tn::before    { content: "系统负载"; }
+#wg-gallery .wg-tile:has([data-widget="load"]) .wg-ta::before    { content: "1、5、15 分钟平均负载"; }
+#wg-gallery .wg-tile:has([data-widget="agents"]) .wg-tn::before  { content: "智能体"; }
+#wg-gallery .wg-tile:has([data-widget="agents"]) .wg-ta::before  { content: "运行中及等待你处理的智能体"; }
+#wg-gallery .wg-tile:has([data-widget="clock"]) .wg-tn::before   { content: "时钟"; }
+#wg-gallery .wg-tile:has([data-widget="clock"]) .wg-ta::before   { content: "当前日期与时间"; }
+#wg-gallery .wg-tile:has([data-widget="version"]) .wg-tn::before { content: "版本"; }
+#wg-gallery .wg-tile:has([data-widget="version"]) .wg-ta::before { content: "Tern 版本与更新状态"; }
+#wg-gallery .wg-tile:has([data-widget="spacer"]) .wg-tn::before  { content: "弹性空白"; }
+#wg-gallery .wg-tile:has([data-widget="spacer"]) .wg-ta::before  { content: "将后续小组件推至右侧"; }
+
+/* 小组件空态/固定后缀词（Tern 内置占用 .wg-v::before 作为隐藏占位符，故用 ::after） */
+.wg.blank[data-widget="git"] .wg-v,
+.wg.blank[data-widget="run"] .wg-v,
+.wg.blank[data-widget="lines"] .wg-v,
+.wg.blank[data-widget="status"] .wg-v,
+.wg[data-widget="agents"][title="No agent in any tab"] .wg-agents-say,
+.wg[data-widget="disk"] .wg-disk-word {
+	font-size: 0.01px;
+}
+.wg.blank[data-widget="git"] .wg-v::after                                     { content: "分支";     font-size: 11.5px; white-space: nowrap; }
+.wg.blank[data-widget="run"] .wg-v::after                                     { content: "最近命令"; font-size: 11.5px; white-space: nowrap; }
+.wg.blank[data-widget="lines"] .wg-v::after                                   { content: "滚动历史"; font-size: 11.5px; white-space: nowrap; }
+.wg.blank[data-widget="status"] .wg-v::after                                  { content: "插件段";   font-size: 11.5px; white-space: nowrap; }
+.wg[data-widget="agents"][title="No agent in any tab"] .wg-agents-say::after  { content: "无智能体"; font-size: 11.5px; white-space: nowrap; }
+.wg[data-widget="disk"] .wg-disk-word::before                                 { content: "可用";     font-size: 11px; white-space: nowrap; }
+
+/* ── 7. 添加远程主机弹窗（.tn-host-dialog）─────────────────────────────────── */
+.tn-host-dialog .tn-hd-t {
+	font-size: 0.01px;
+}
+.tn-host-dialog .tn-hd-t::before {
+	content: "添加远程主机";
+	font-size: 15px;
+	white-space: nowrap;
+}
+
+.tn-host-dialog .tn-hd-s {
+	font-size: 0.01px;
+	line-height: 0;
+}
+.tn-host-dialog .tn-hd-s > code {
+	display: none;
+}
+.tn-host-dialog .tn-hd-s::before {
+	content: "支持任意可 SSH 连接的主机（Tern 自动部署）或已运行 tern remote serve 的主机。";
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.tn-host-dialog .fm-row:has(input[placeholder^="ssh host"]) .fm-lbl,
+.tn-host-dialog .fm-row:has(input[placeholder^="your user"]) .fm-lbl {
+	font-size: 0.01px;
+}
+.tn-host-dialog .fm-row:has(input[placeholder^="ssh host"]) .fm-lbl::before  { content: "主机地址"; font-size: 12.5px; white-space: nowrap; }
+.tn-host-dialog .fm-row:has(input[placeholder^="your user"]) .fm-lbl::before { content: "登录用户"; font-size: 12.5px; white-space: nowrap; }
+
+.tn-host-dialog .tn-hd-sec {
+	font-size: 0.01px;
+}
+.tn-host-dialog .tn-hd-sec::before {
+	content: "Tailnet 局域网主机";
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+.tn-host-dialog .tn-hd-none {
+	font-size: 0.01px;
+	line-height: 0;
+}
+.tn-host-dialog .tn-hd-none::before {
+	content: "未在 Tailnet 上发现 Tern 主机，请在上方输入 SSH 或主机地址。";
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.tn-host-dialog .tn-hd-foot > button.btn.quiet {
+	font-size: 0.01px;
+}
+.tn-host-dialog .tn-hd-foot > button.btn.quiet > .kbd {
+	font-size: 10.5px;
+}
+.tn-host-dialog .tn-hd-foot > button.btn.quiet::before {
+	content: "取消";
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+.tn-host-dialog .tn-hd-foot > button.btn:not(.quiet) > span:not(.kbd) {
+	font-size: 0.01px;
+}
+.tn-host-dialog .tn-hd-foot > button.btn:not(.quiet) > span:not(.kbd)::before {
+	content: "连接";
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+/* ── 8. 任务管理器块（Procs）──────────────────────────────────────────────── */
+.pr-m.memory .pr-ml {
+	font-size: 0.01px;
+}
+.pr-m.memory .pr-ml::before {
+	content: "内存";
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+button.pr-h.name > .lbl,
+button.pr-h.memory > .lbl {
+	font-size: 0.01px;
+}
+button.pr-h.name > .lbl::before   { content: "进程名"; font-size: 11.5px; white-space: nowrap; }
+button.pr-h.memory > .lbl::before { content: "内存";   font-size: 11.5px; white-space: nowrap; }
+
+.pr-modes .seg.mode-seg > button[role="radio"] {
+	font-size: 0.01px;
+	white-space: nowrap;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.pr-modes .seg.mode-seg > button[role="radio"]::before {
+	font-size: 12px;
+	white-space: nowrap;
+}
+.pr-modes .seg.mode-seg > button[role="radio"]:nth-of-type(1)::before { content: "列表"; }
+.pr-modes .seg.mode-seg > button[role="radio"]:nth-of-type(2)::before { content: "树形"; }
