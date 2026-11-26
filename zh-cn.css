@@ -1,5 +1,5 @@
 /* ============================================================================
- * Tern 简体中文汉化样式 — 核心界面、弹窗、小组件与块（v0.3.0）
+ * Tern 简体中文汉化样式 — 核心界面、弹窗、小组件与块（v0.3.1）
  *
  * 原生设置页（.pf）的 14 大分类深度汉化位于同目录 prefs-zh-cn.css，
  * 拆分为独立样式表以便 Tern 未来升级时分别维护。
@@ -52,19 +52,19 @@
 	line-height: 1.5;
 }
 
-/* 命令面板 & 选择器底部按键提示 */
-#pal .ck-foot > span {
+/* 命令面板 & 选择器底部按键提示（排除动态提示 .tn-pl-hint 避免误覆盖） */
+#pal .ck-foot > span:not(.tn-pl-hint) {
 	font-size: 0.01px;
 }
-#pal .ck-foot > span > .kbd {
+#pal .ck-foot > span:not(.tn-pl-hint) > .kbd {
 	font-size: 10.5px;
 }
-#pal .ck-foot > span:not(.grow):has(.kbd + .kbd)::after {
+#pal .ck-foot > span:not(.grow):not(.tn-pl-hint):has(.kbd + .kbd)::after {
 	content: " 导航";
 	font-size: 11px;
 	white-space: nowrap;
 }
-#pal .ck-foot > span:not(.grow):not(:has(.kbd + .kbd))::after {
+#pal .ck-foot > span:not(.grow):not(.tn-pl-hint):not(:has(.kbd + .kbd))::after {
 	content: " 运行";
 	font-size: 11px;
 	white-space: nowrap;
@@ -150,12 +150,16 @@
 #tabbar button.tb-add[title^="New tab"] > span.lbl,
 #tabbar button.tb-files[title*="Files"] > span.lbl,
 #tabbar button.tb-set[title^="Settings"] > span.lbl,
+#tabbar button.tb-cmd > span.lbl,
+#tabbar button.tn-up > span.lbl,
 #tabbar button.tn-ib-badge > span.lbl {
 	font-size: 0.01px;
 }
 #tabbar button.tb-add[title^="New tab"] > span.lbl::before  { content: "新建标签页"; font-size: 12.5px; white-space: nowrap; }
 #tabbar button.tb-files[title*="Files"] > span.lbl::before  { content: "文件";       font-size: 12.5px; white-space: nowrap; }
 #tabbar button.tb-set[title^="Settings"] > span.lbl::before { content: "设置";       font-size: 12.5px; white-space: nowrap; }
+#tabbar button.tb-cmd > span.lbl::before                    { content: "运行命令";   font-size: 12.5px; white-space: nowrap; }
+#tabbar button.tn-up > span.lbl::before                     { content: "重启并更新"; font-size: 12px;   white-space: nowrap; }
 #tabbar button.tn-ib-badge > span.lbl::before               { content: "通知";       font-size: 12.5px; white-space: nowrap; }
 
 /* ── 4. 通知中心 / 收件箱（#inbox）────────────────────────────────────────── */
@@ -412,11 +416,17 @@
 }
 
 button.pr-h.name > .lbl,
-button.pr-h.memory > .lbl {
+button.pr-h.user > .lbl,
+button.pr-h.memory > .lbl,
+button.pr-h.threads > .lbl,
+button.pr-h.disk > .lbl {
 	font-size: 0.01px;
 }
-button.pr-h.name > .lbl::before   { content: "进程名"; font-size: 11.5px; white-space: nowrap; }
-button.pr-h.memory > .lbl::before { content: "内存";   font-size: 11.5px; white-space: nowrap; }
+button.pr-h.name > .lbl::before    { content: "进程名"; font-size: 11.5px; white-space: nowrap; }
+button.pr-h.user > .lbl::before    { content: "用户";   font-size: 11.5px; white-space: nowrap; }
+button.pr-h.memory > .lbl::before  { content: "内存";   font-size: 11.5px; white-space: nowrap; }
+button.pr-h.threads > .lbl::before { content: "线程";   font-size: 11.5px; white-space: nowrap; }
+button.pr-h.disk > .lbl::before    { content: "磁盘";   font-size: 11.5px; white-space: nowrap; }
 
 .pr-modes .seg.mode-seg > button[role="radio"] {
 	font-size: 0.01px;

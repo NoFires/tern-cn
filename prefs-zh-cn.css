@@ -1,11 +1,12 @@
 /* ============================================================================
- * Tern 原生设置页（.pf）深度简体中文汉化样式（v0.3.0 / 适配 Tern 0.9.35）
+ * Tern 原生设置页（.pf）深度简体中文汉化样式（v0.3.1 / 适配 Tern 0.9.36 Windows & macOS）
  *
  * 兼容性保护设计：
  * 1. 所有 14 个设置页均通过页面内容语义 :has(...) 锚定，绝不跨页串味；
- * 2. 所有页面规则均附加 :not(:has(.pf-found))，搜索设置结果时自动退避绝不错位；
- * 3. 动态内容（版本号、会话计数、主题名、快捷键 action ID）刻意保留原文不覆盖；
- * 4. 独立拆分为 prefs-zh-cn.css，Tern 未来调整设置项顺序时只需维护本文件。
+ * 2. Windows 与 macOS 在常规、外观、终端、快捷键等页面的结构差异均通过 :has(...) 自动分流；
+ * 3. 所有页面规则均附加 :not(:has(.pf-found))，搜索设置结果时自动退避绝不错位；
+ * 4. 动态内容（版本号、会话计数、主题名、快捷键 action ID）刻意保留原文不覆盖；
+ * 5. 独立拆分为 prefs-zh-cn.css，Tern 未来调整设置项顺序时只需维护本文件。
  * ============================================================================ */
 
 /* ── 左侧设置导航栏（.pf-nav）─────────────────────────────────────────────── */
@@ -38,30 +39,114 @@
 .pf .pf-nav .pf-group:nth-of-type(2) .nav-row:nth-of-type(2) .lbl::before  { content: "远程主机"; }
 .pf .pf-nav .pf-group:nth-of-type(2) .nav-row:nth-of-type(3) .lbl::before  { content: "高级"; }
 
-/* ── 设置页全局按钮（稳定 title 语义匹配）─────────────────────────────────── */
-.pf button.btn[title="Set up macOS permissions"],
-.pf button.btn[title="Reload settings"],
-.pf button.btn[title="Reload plugins"],
-.pf button.btn[title="Carly: New conversation"],
-.pf button.btn[title="Run this task now"],
+/* ── 设置页全局按钮（稳定 title 前缀匹配，兼容带快捷键后缀的 title）──────── */
+.pf button.btn[title^="Set up macOS permissions"],
+.pf .pf-doc button.btn[title^="Open settings.json"],
+.pf button.btn[title^="Reload settings"],
+.pf button.btn[title^="Reload plugins"],
+.pf button.btn[title^="Carly: New conversation"],
+.pf button.btn[title^="Run this task now"],
 .pf button.btn[title^="Add remote host"],
 .pf button.btn[title^="Switch session"],
-.pf button.btn[title="Open logs and app state"],
-.pf button.btn[title="Open app data folder"] {
+.pf button.btn[title^="Open logs and app state"],
+.pf button.btn[title^="Open app data folder"] {
 	font-size: 0.01px;
 }
-.pf button.btn[title="Set up macOS permissions"]::after { content: "前往设置…";     font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title="Reload settings"]::after          { content: "重新加载";      font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title="Reload plugins"]::after           { content: "重新加载";      font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title="Carly: New conversation"]::after  { content: "新建对话";      font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title="Run this task now"]::after        { content: "立即运行";      font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title^="Add remote host"]::after         { content: "添加远程主机…"; font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title^="Switch session"]::after          { content: "切换会话…";     font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title="Open logs and app state"]::after  { content: "打开日志目录";  font-size: 12.5px; white-space: nowrap; }
-.pf button.btn[title="Open app data folder"]::after     { content: "打开数据目录";  font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Set up macOS permissions"]::after   { content: "前往设置…";     font-size: 12.5px; white-space: nowrap; }
+.pf .pf-doc button.btn[title^="Open settings.json"]::after { content: "打开配置文件";  font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Reload settings"]::after          { content: "重新加载";      font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Reload plugins"]::after           { content: "重新加载";      font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Carly: New conversation"]::after  { content: "新建对话";      font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Run this task now"]::after        { content: "立即运行";      font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Add remote host"]::after          { content: "添加远程主机…"; font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Switch session"]::after           { content: "切换会话…";     font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Open logs and app state"]::after  { content: "打开日志目录";  font-size: 12.5px; white-space: nowrap; }
+.pf button.btn[title^="Open app data folder"]::after     { content: "打开数据目录";  font-size: 12.5px; white-space: nowrap; }
 
 
-/* ════════════════════ 设置页：常规 (general) ════════════════════ */
+/* ════════════════════ 设置页：常规 (general — Windows 11 组) ════════════════════ */
+.pf-doc:not(:has(.pf-found)):has(input[placeholder$=".exe"]) {
+	> header.pf-head > .pf-title { font-size: 0.01px; &::before { content: "常规"; font-size: 22px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(1) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "Shell"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "默认 Shell"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "本机新建块运行的登录 Shell；留空则使用系统默认 Shell（powershell.exe）。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(2) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "标签页与分屏"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "新建标签页与分屏默认打开"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "Ctrl+Shift+T、Ctrl+Shift+Enter 与 Ctrl+Shift+O 默认启动的类型；“每次询问”会弹出块类型列表。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "Shell"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "智能体"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "每次询问"; font-size: 12.5px; white-space: nowrap; } } }
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "新建标签页初始目录"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "分屏始终继承所拆分块的工作目录。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "当前目录"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "初始目录"; font-size: 12.5px; white-space: nowrap; } } }
+			> .pf-row:nth-child(3) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "初始目录"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "本机新窗口、新会话及无继承目录的新标签页的起始路径；留空或目录不存在时回退到用户主目录。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(4) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "焦点到达标签页边缘时"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "继续向边缘移动焦点时的行为：“下一标签”切换相邻标签页，“循环切换”则绕回另一端。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "停留"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "下一标签"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "循环切换"; font-size: 12.5px; white-space: nowrap; } } }
+			> .pf-row:nth-child(5) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "向左移动焦点进入文件面板"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "文件面板显示时，从最左侧块继续左移焦点将聚焦到文件面板。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(3) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "选区"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "选中即复制"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "鼠标划选结束后自动将选中内容复制到剪贴板。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(4) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "链接"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "打开链接方式"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "终端输出与视图中的链接：Ctrl-单击始终可打开；选择“单击”时拖拽仍可划选，vim/tmux 等鼠标程序不受影响。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "单击"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "Ctrl-单击"; font-size: 12.5px; white-space: nowrap; } } }
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "网页链接打开位置"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "按住 Alt 单击可临时使用另一种方式；文件链接始终在 Tern 内打开。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "Tern 内置"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "默认浏览器"; font-size: 12.5px; white-space: nowrap; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(5) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "文件面板"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "显示隐藏文件"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在文件面板中显示以点号开头的文件（快捷键 Ctrl+Shift+.）；.git 与 .DS_Store 始终隐藏。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "显示 Git 忽略文件"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "以淡色显示被 .gitignore 忽略的文件与目录。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(3) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "搜索时包含忽略文件"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在文件面板中筛选（Ctrl+Shift+F）时也检索 node_modules 等忽略目录。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(4) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "折叠单层目录"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "仅包含单个子目录的文件夹合并为一行显示（如 crates / tern / src）。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(5) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自动定位当前文件"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "文件树自动跟随正在编辑的文件块（忽略目录内除外）。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(6) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "单击快速预览"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "单击文件时在当前块上方悬浮预览，点击别处关闭（关闭后需双击或按空格打开）。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(6) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "保存"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自动保存"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "无需按 Ctrl+S 自动保存文件块；无论是否开启，未保存修改都会在退出时保留，且不会覆盖外部修改。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "延迟后保存"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "失焦时保存"; font-size: 12.5px; white-space: nowrap; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(7) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "系统集成"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "资源管理器集成"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在文件夹右键菜单添加“在 Tern 中打开”，并将 Tern 添加到文本、代码、图片与数据库文件的“打开方式”中。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(8) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "应用更新"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(2) { > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "新版本来自 build.stencil.so，点击“重启并更新”可立即安装已下载的更新。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(3) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自动检查并更新"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "每小时检查并在后台下载新版本，退出时自动安装；关闭后仅手动检查与安装。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(9) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "omp 工具"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "由 Tern 托管安装与更新"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "Tern 自动安装并更新 omp，将其置于内置终端 PATH 首位并添加到用户环境变量。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(10) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "ovnfs 工具"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "由 Tern 托管安装与更新"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "Tern 自动安装并更新 ovnfs，并将其添加到系统 PATH 路径。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(11) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "ABKit 网页引擎"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "由 Tern 托管安装与更新"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "为 omp 浏览器与 Tern 网页视图提供底层引擎，自动安装并更新。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+}
+
+/* ════════════════════ 设置页：常规 (general — macOS 12 组) ════════════════════ */
 .pf-doc:not(:has(.pf-found)):has(input[placeholder="/bin/zsh"]) {
 	> header.pf-head > .pf-title { font-size: 0.01px; &::before { content: "常规"; font-size: 22px; white-space: nowrap; } }
 	> section.pf-sec:nth-of-type(1) {
@@ -214,9 +299,6 @@
 			> .pf-row:nth-child(10) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "字宽微调"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "为每个字符列增减像素（如 1、-1）或百分比（如 -7%）。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(11) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "内边距"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "终端内容与块边缘的水平与垂直间距（像素）。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(12) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "文字像素对齐"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "将字形对齐到整数像素，边缘更锐利清晰。"; font-size: 12px; line-height: 1.45; } } }
-			> .pf-row:nth-child(13) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "字体加粗平滑"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "启用 macOS 字体平滑加粗终端、代码与命令输出文字。"; font-size: 12px; line-height: 1.45; } } }
-			> .pf-row:nth-child(14) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自动对比度校正"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "当程序输出文字在背景上过淡时自动提亮至 WCAG AA 可读标准。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "仅浅色主题"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "始终开启"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } } }
-			> .pf-row:nth-child(15) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "减弱动态效果"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "关闭过渡动画与运行脉动效果，降低视觉干扰。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "跟随系统"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "开启"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } } }
 		}
 	}
 	> section.pf-sec:nth-of-type(3) {
@@ -248,7 +330,6 @@
 			> .pf-row:nth-child(8) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自动隐藏左侧标签栏"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "左侧标签栏自动收起至窗口边缘，鼠标移入时滑出。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(9) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚轮切换左侧标签"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在左侧标签栏上滚动滚轮或触控板即可切换上下标签页。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(10) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "跨会话统一编号标签"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "左侧标签页编号与数字快捷键跨所有会话连续计数。"; font-size: 12px; line-height: 1.45; } } }
-			> .pf-row:nth-child(11) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "使用系统原生窗口按钮"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在标签栏使用 macOS 原生红黄绿按钮；关闭后由 Tern 自绘。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(12) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自定义程序图标"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "覆盖标签与块行显示的程序图标（格式为 program=icon）。"; font-size: 12px; line-height: 1.45; } } }
 		}
 	}
@@ -283,6 +364,29 @@
 	}
 }
 
+/* 外观页平台差异分支：Windows/Linux（第 2 组 14 项，无字体加粗平滑） */
+.pf-doc:not(:has(.pf-found)):has(.tn-pg):not(:has(> section.pf-sec:nth-of-type(2) > .pf-rows > .pf-row:nth-child(15))) {
+	> section.pf-sec:nth-of-type(2) > .pf-rows {
+		> .pf-row:nth-child(13) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自动对比度校正"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "当程序输出文字在背景上过淡时自动提亮至 WCAG AA 可读标准。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "仅浅色主题"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "始终开启"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } } }
+		> .pf-row:nth-child(14) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "减弱动态效果"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "关闭过渡动画与运行脉动效果，降低视觉干扰。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "跟随系统"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "开启"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } } }
+	}
+	> section.pf-sec:nth-of-type(4) > .pf-rows {
+		> .pf-row:nth-child(11) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "使用系统标题栏"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "使用系统原生窗口标题栏；关闭后由 Tern 自绘无边框标题栏。"; font-size: 12px; line-height: 1.45; } } }
+	}
+}
+
+/* 外观页平台差异分支：macOS（第 2 组 15 项，含字体加粗平滑） */
+.pf-doc:not(:has(.pf-found)):has(.tn-pg):has(> section.pf-sec:nth-of-type(2) > .pf-rows > .pf-row:nth-child(15)) {
+	> section.pf-sec:nth-of-type(2) > .pf-rows {
+		> .pf-row:nth-child(13) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "字体加粗平滑"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "启用 macOS 字体平滑加粗终端、代码与命令输出文字。"; font-size: 12px; line-height: 1.45; } } }
+		> .pf-row:nth-child(14) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "自动对比度校正"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "当程序输出文字在背景上过淡时自动提亮至 WCAG AA 可读标准。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "仅浅色主题"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "始终开启"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } } }
+		> .pf-row:nth-child(15) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "减弱动态效果"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "关闭过渡动画与运行脉动效果，降低视觉干扰。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "跟随系统"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "开启"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } } }
+	}
+	> section.pf-sec:nth-of-type(4) > .pf-rows {
+		> .pf-row:nth-child(11) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "使用系统原生窗口按钮"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在标签栏使用 macOS 原生红黄绿按钮；关闭后由 Tern 自绘。"; font-size: 12px; line-height: 1.45; } } }
+	}
+}
+
 /* ════════════════════ 设置页：终端 (terminal) ════════════════════ */
 .pf-doc:not(:has(.pf-found)):has(button[title="Decrease Scrollback"]) {
 	> header.pf-head > .pf-title { font-size: 0.01px; &::before { content: "终端"; font-size: 22px; white-space: nowrap; } }
@@ -292,9 +396,6 @@
 			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "平滑滚动"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在终端、文件树、列表和画布中启用滚轮缓动平滑效果。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "弹性回弹"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "滚动超出顶部或底部边界时启用弹性拉伸回弹效果。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(3) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚动条显示"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "控制终端可拖拽滚动条的显示时机。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "自动"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "始终"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "隐藏"; font-size: 12.5px; white-space: nowrap; } } }
-			> .pf-row:nth-child(4) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "三指触控板手势"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "触控板三指下滑速览标签页/调度中心。"; font-size: 12px; line-height: 1.45; } } }
-			> .pf-row:nth-child(5) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚动速度"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "鼠标滚轮与触控板的滚动倍率百分比。"; font-size: 12px; line-height: 1.45; } } }
-			> .pf-row:nth-child(6) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚动缓冲区行数"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "每个终端在内存中压缩保留的最大历史输出行数。"; font-size: 12px; line-height: 1.45; } } }
 		}
 	}
 	> section.pf-sec:nth-of-type(2) {
@@ -350,6 +451,23 @@
 	}
 	> section.pf-sec:nth-of-type(6) {
 		> .pf-sec-t { font-size: 0.01px; &::before { content: "内置环境变量与协议"; font-size: 12px; white-space: nowrap; } }
+	}
+}
+
+/* 终端页滚动组平台差异分支：Windows/Linux（5 项，无三指触控板手势） */
+.pf-doc:not(:has(.pf-found)):has(button[title="Decrease Scrollback"]):not(:has(> section.pf-sec:nth-of-type(1) > .pf-rows > .pf-row:nth-child(6))) {
+	> section.pf-sec:nth-of-type(1) > .pf-rows {
+		> .pf-row:nth-child(4) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚动速度"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "鼠标滚轮与触控板的滚动倍率百分比。"; font-size: 12px; line-height: 1.45; } } }
+		> .pf-row:nth-child(5) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚动缓冲区行数"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "每个终端在内存中压缩保留的最大历史输出行数。"; font-size: 12px; line-height: 1.45; } } }
+	}
+}
+
+/* 终端页滚动组平台差异分支：macOS（6 项，含三指触控板手势） */
+.pf-doc:not(:has(.pf-found)):has(button[title="Decrease Scrollback"]):has(> section.pf-sec:nth-of-type(1) > .pf-rows > .pf-row:nth-child(6)) {
+	> section.pf-sec:nth-of-type(1) > .pf-rows {
+		> .pf-row:nth-child(4) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "三指触控板手势"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "触控板三指下滑速览标签页/调度中心。"; font-size: 12px; line-height: 1.45; } } }
+		> .pf-row:nth-child(5) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚动速度"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "鼠标滚轮与触控板的滚动倍率百分比。"; font-size: 12px; line-height: 1.45; } } }
+		> .pf-row:nth-child(6) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "滚动缓冲区行数"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "每个终端在内存中压缩保留的最大历史输出行数。"; font-size: 12px; line-height: 1.45; } } }
 	}
 }
 
@@ -661,11 +779,55 @@
 	}
 	> section.pf-sec:nth-of-type(3) {
 		> .pf-sec-t { font-size: 0.01px; &::before { content: "定时任务"; font-size: 12px; white-space: nowrap; } }
+		.pf-row:has(button[title="Decrease Every"]) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "心跳检查间隔"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "Carly 按此频率巡检 HEARTBEAT.md，仅在有事项需要你关注时主动提醒。"; font-size: 12px; line-height: 1.45; } } }
 	}
 }
 
-/* ════════════════════ 设置页：快捷键 (keyboard) ════════════════════ */
-.pf-doc:not(:has(.pf-found)):has(button.pf-add[title="Add a shortcut"]) {
+/* ════════════════════ 设置页：快捷键 (keyboard — Windows/Linux 14 组，首组为全局热键) ════════════════════ */
+.pf-doc:not(:has(.pf-found)):has(button.pf-add[title="Add a shortcut"]):has(> section.pf-sec:nth-of-type(1) button.pf-add) {
+	> header.pf-head > .pf-title { font-size: 0.01px; &::before { content: "快捷键"; font-size: 22px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(1) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "全局热键"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "显示 / 隐藏 Tern"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在任意应用中按此热键将 Tern 呼出至前台或隐藏。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "快捷下拉终端"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在任意应用中于当前屏幕呼出或隐藏快捷终端。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(2) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "快捷终端"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "展示形态"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "“顶部下拉”从屏幕顶部滑出卡片；“居中唤出”居中浮现命令窗。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "顶部下拉"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "居中唤出"; font-size: 12.5px; white-space: nowrap; } } }
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "失去焦点时自动隐藏"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "点击其他应用或窗口时自动收起快捷终端。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(3) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "输入法（IME）"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "在终端中启用输入法"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "允许中文、日文、韩文等输入法直接在终端中组合上屏。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "在编辑器中启用输入法"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "在文件块的代码、文本与 Markdown 编辑器中启用输入法。"; font-size: 12px; line-height: 1.45; } } }
+		}
+	}
+	> section.pf-sec:nth-of-type(4) {
+		> .pf-sec-t { font-size: 0.01px; &::before { content: "快捷键方案预设"; font-size: 12px; white-space: nowrap; } }
+		> .pf-rows {
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "键位预设"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "套用其他常见终端的默认快捷键方案，未覆盖项仍沿用 Tern 默认值。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "Tern"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "Ghostty"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "kitty"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(4)::after { content: "cmux"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(5)::after { content: "tmux"; font-size: 12.5px; white-space: nowrap; } } }
+			> p.tn-pf-hint { font-size: 0.01px; line-height: 0; &::before { content: "悬停下方命令：点击 + 录制新快捷键，点击按键上的 × 删除；连续按键可组成组合键，单按修饰键同样支持。"; font-size: 12px; line-height: 1.45; } }
+		}
+	}
+	> section.pf-sec:nth-of-type(5)  > .pf-sec-t { font-size: 0.01px; &::before { content: "标签页与会话"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(6)  > .pf-sec-t { font-size: 0.01px; &::before { content: "分屏与块"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(7)  > .pf-sec-t { font-size: 0.01px; &::before { content: "滚动、查找与剪贴板"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(8)  > .pf-sec-t { font-size: 0.01px; &::before { content: "窗口与全局命令"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(9)  > .pf-sec-t { font-size: 0.01px; &::before { content: "代码与文档编辑器"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(10) > .pf-sec-t { font-size: 0.01px; &::before { content: "SQLite 数据库"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(11) > .pf-sec-t { font-size: 0.01px; &::before { content: "Jupyter 笔记本"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(12) > .pf-sec-t { font-size: 0.01px; &::before { content: "任务看板"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(13) > .pf-sec-t { font-size: 0.01px; &::before { content: "白板画布"; font-size: 12px; white-space: nowrap; } }
+	> section.pf-sec:nth-of-type(14) > .pf-sec-t { font-size: 0.01px; &::before { content: "Git 版本控制"; font-size: 12px; white-space: nowrap; } }
+}
+
+/* ════════════════════ 设置页：快捷键 (keyboard — macOS，首组为修饰键) ════════════════════ */
+.pf-doc:not(:has(.pf-found)):has(button.pf-add[title="Add a shortcut"]):not(:has(> section.pf-sec:nth-of-type(1) button.pf-add)) {
 	> header.pf-head > .pf-title { font-size: 0.01px; &::before { content: "快捷键"; font-size: 22px; white-space: nowrap; } }
 	> section.pf-sec:nth-of-type(1) {
 		> .pf-sec-t { font-size: 0.01px; &::before { content: "修饰键"; font-size: 12px; white-space: nowrap; } }
@@ -856,7 +1018,7 @@
 		> .pf-sec-t { font-size: 0.01px; &::before { content: "后台守护进程"; font-size: 12px; white-space: nowrap; } }
 		> .pf-rows {
 			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "登录系统时自动启动"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "开机登录后在后台启动守护进程并恢复上次保存的会话（不弹出窗口）。"; font-size: 12px; line-height: 1.45; } } }
-			> .pf-row:nth-child(3) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "在顶部状态栏显示图标"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "守护进程运行时在系统菜单栏展示活动与待处理状态图标。"; font-size: 12px; line-height: 1.45; } } }
+			> .pf-row:nth-child(3) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "系统托盘 / 菜单栏图标"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "守护进程运行时在系统托盘（macOS 为顶部菜单栏）展示活动与待处理状态图标。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(4) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "通信 Socket 路径"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "窗口与块内 tern whoami 连接后台守护进程的本地套接字地址。"; font-size: 12px; line-height: 1.45; } } }
 		}
 	}
@@ -926,7 +1088,7 @@
 	> section.pf-sec:nth-of-type(1) {
 		> .pf-sec-t { font-size: 0.01px; &::before { content: "图形渲染"; font-size: 12px; white-space: nowrap; } }
 		> .pf-rows {
-			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "渲染器选择"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "绘制 Tern 窗口的图形设备；“自动”优先使用显卡并在异常时安全回退。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "自动"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "独立 GPU"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "集成 GPU"; font-size: 12.5px; white-space: nowrap; } } }
+			> .pf-row:nth-child(1) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "渲染器选择"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "绘制 Tern 窗口的图形设备；“自动”优先使用显卡并在异常时安全回退。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "自动"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "独立 GPU"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "集成 GPU"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(4)::after { content: "CPU"; font-size: 12.5px; white-space: nowrap; } } }
 			> .pf-row:nth-child(2) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "当前渲染设备"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "当前窗口实际使用的 GPU 与图形 API。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(3) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "图形抗锯齿"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "平滑形状、边框与描边边缘（文字保持独立平滑渲染）。"; font-size: 12px; line-height: 1.45; } } }
 			> .pf-row:nth-child(4) { > .pf-lbl > .t { font-size: 0.01px; &::before { content: "多重采样抗锯齿（MSAA）"; font-size: 13.5px; } } > .pf-lbl > .h { font-size: 0.01px; line-height: 0; &::before { content: "每像素多次采样渲染更细腻的曲线与细线，但增加 GPU 负载。"; font-size: 12px; line-height: 1.45; } } .pf-seg > button { font-size: 0.01px; display: inline-flex; align-items: center; justify-content: center; &:nth-of-type(1)::after { content: "关闭"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(2)::after { content: "2×"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(3)::after { content: "4×"; font-size: 12.5px; white-space: nowrap; } &:nth-of-type(4)::after { content: "8×"; font-size: 12.5px; white-space: nowrap; } } }

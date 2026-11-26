@@ -1,5 +1,6 @@
 -- ============================================================================
--- Tern 简体中文汉化插件 v0.3.0（深度汉化 + 向上兼容）
+-- Tern 简体中文汉化插件 v0.3.1（深度汉化 + Windows/macOS 双平台兼容）
+-- ============================================================================
 --
 -- 设计原则（避免 Tern 更新后失效）：
 -- 1. 全量命令动态发现：运行时读取 cx.actions:list() 建立 id/label 双索引；
@@ -102,8 +103,18 @@ local function safe_register_command(def: CommandDef)
 end
 
 -- ============================================================================
--- 全量内置命令中文映射（覆盖 Tern 0.9.35 全部 244 条内置命令）
+-- 全量内置命令中文映射（覆盖 Tern 0.9.36 全部 245 条内置命令）
 -- ============================================================================
+
+local current_os = (tern.runtime and tern.runtime.os) or "macos"
+local reveal_file_label = if current_os == "windows"
+	then "Reveal file in File Explorer"
+	elseif current_os == "macos" then "Reveal file in Finder"
+	else "Reveal file in file manager"
+local reveal_file_title = if current_os == "windows"
+	then "在文件资源管理器中显示"
+	elseif current_os == "macos" then "在访达（Finder）中显示"
+	else "在文件管理器中显示"
 
 type CmdEntry = {
 	id: string,
@@ -183,6 +194,7 @@ local builtin_commands: { CmdEntry } = {
 	{ id = "previous_prompt", label = "Jump to previous prompt", title = "跳转到上一条命令提示符", group = "终端" },
 	{ id = "next_prompt", label = "Jump to next prompt", title = "跳转到下一条命令提示符", group = "终端" },
 	{ id = "reply_start", label = "Jump to start of reply", title = "跳转到回复开头", group = "终端" },
+	{ id = "edit_draft", label = "Edit Draft in Editor", title = "在编辑器中编辑草稿", group = "终端" },
 	{ id = "scroll_line_up", label = "Scroll up a line", title = "向上滚动一行", group = "终端" },
 	{ id = "scroll_line_down", label = "Scroll down a line", title = "向下滚动一行", group = "终端" },
 	{ id = "scroll_page_up", label = "Scroll up a page", title = "向上翻一页", group = "终端" },
@@ -231,7 +243,7 @@ local builtin_commands: { CmdEntry } = {
 	{ id = "unfold_all", label = "Unfold all", title = "全部展开", group = "文件与编辑", icon = "file" },
 	{ id = "reopen_with_encoding", label = "Reopen with encoding…", title = "使用指定编码重新打开…", group = "文件与编辑", icon = "file" },
 	{ id = "line_endings", label = "Convert line endings…", title = "转换换行符（LF/CRLF）…", group = "文件与编辑", icon = "file" },
-	{ id = "reveal_file", label = "Reveal file in Finder", title = "在访达（Finder）中显示", group = "文件与编辑", icon = "file" },
+	{ id = "reveal_file", label = reveal_file_label, title = reveal_file_title, group = "文件与编辑", icon = "file" },
 	{ id = "open_file_outside", label = "Open file in default app", title = "使用默认应用打开文件", group = "文件与编辑", icon = "file" },
 	{ id = "copy_file_path", label = "Copy file path", title = "复制文件路径", group = "文件与编辑", icon = "file" },
 
