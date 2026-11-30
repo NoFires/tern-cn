@@ -1,7 +1,7 @@
 schema = 1
 id = "zh-cn"
 name = "中文汉化"
-version = "0.3.1"
-description = "Tern 深度简体中文汉化插件（适配 Tern 0.9.36，支持 Windows / macOS 双平台）：全量 245 条内置命令中文映射 + 原生设置页 14 大分类深度汉化 + 核心界面/弹窗/小组件汉化"
+version = "0.4.0"
+description = "Tern 深度简体中文汉化插件（适配 Tern 0.9.39，支持 Windows / macOS 双平台）：全量内置命令中文映射 + 原生设置页 14 大分类深度汉化 + 核心界面/弹窗/小组件汉化"
 window = "window.luau"
 styles = ["zh-cn.css", "prefs-zh-cn.css"]
